@@ -128,7 +128,7 @@ details[open] summary::after{content:'–'}
 .acc small{display:block;color:var(--sub);font-size:13px}
 .todo{color:var(--sub);font-size:13px}
 /* guestbook */
-.gb h2,.remind h2{margin-bottom:4px}
+.gb h2{margin-bottom:4px}
 .notes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:6px 28px 10px;scrollbar-width:none}
 .notes::-webkit-scrollbar{display:none}
 .note{flex:0 0 46%;aspect-ratio:1;scroll-snap-align:start;border:0;text-align:left;font:inherit;color:var(--ink);padding:14px 14px 12px;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 2px 6px rgba(52,49,43,.10)}
@@ -148,13 +148,6 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 .note-full .txt{white-space:pre-line;word-break:break-all;font-size:15px;line-height:1.75;margin:0 0 16px;max-height:55vh;overflow:auto}
 .note-full .who{font-weight:600;margin:0 0 10px}
 .note-full .when{font-size:12px;color:var(--sub);margin:0 0 8px}
-/* reminder */
-.remind{text-align:center;background:#504434;color:#F5EFE3;border-top-color:#504434}
-.remind .eyebrow{color:#CFC3B0}
-.rbtn{width:100%;margin-top:22px;background:#F5EFE3!important;border-color:#F5EFE3!important;color:#504434!important}
-.rbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.rbtn:focus-visible{outline:2px solid #F5EFE3;outline-offset:3px}
-.remind b{font-weight:600}
 /* fade-in */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .js .rv.in{opacity:1;transform:none}
@@ -169,7 +162,11 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg .btn[aria-pressed=true]{background:#34312B;border-color:#34312B;color:#F5EFE3}
 .thanks{margin:14px 0 0;font-size:14px;text-align:center;min-height:1.5em}
-.end{text-align:center;padding-bottom:70px}
+.end{text-align:center;padding-bottom:70px;background:#504434;color:#F5EFE3;border-top-color:#504434}
+.end .sub{color:#CFC3B0}
+.end .btn{color:#F5EFE3;border-color:rgba(245,239,227,.45)}
+.end .btn.solid{background:#F5EFE3;border-color:#F5EFE3;color:#504434}
+.end .btn:focus-visible{outline-color:#F5EFE3}
 .end .ph{aspect-ratio:3/4}
 .end .en{font:400 22px var(--en);margin:28px 0 6px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;white-space:nowrap}
@@ -333,12 +330,6 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
  <div class="btns"><button class="btn solid" id="share">공유하기</button><button class="btn" id="copylink">링크 복사</button></div>
 </section>
 
-<section class="remind" id="remind">
- <h2>Reminder</h2>
- <p class="eyebrow">예식 알림 받기</p>
- <p>예식 하루 전, <b>3월 27일(토) 낮 12시</b>에<br>휴대폰 캘린더로 알림을 보내 드려요.</p>
- <button class="btn solid rbtn" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.5 6 2 7H4c.5-1 2-2.5 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>휴대폰 캘린더에 추가</button>
-</section>
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
@@ -414,15 +405,6 @@ document.getElementById('gbf').addEventListener('submit',async e=>{e.preventDefa
   e.target.reset();gc.textContent='0';closeMd(document.getElementById('gbw'));say('방명록을 남겼어요. 감사합니다.')}
  catch(_){say('전송에 실패했어요. 잠시 후 다시 시도해 주세요.')}
  sb.disabled=false});}
-// calendar reminder (alarm at 2027-03-27 12:00 KST)
-document.getElementById('ics').onclick=()=>{
- const ua=navigator.userAgent,here=location.href.split('#')[0];
- // KakaoTalk's in-app browser can't add calendar events: reopen this page in the phone's normal browser
- if(/KAKAOTALK/i.test(ua)){say('기본 브라우저에서 열어 드릴게요. 버튼을 한 번 더 눌러 주세요.');setTimeout(()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(here+'#remind')},700);return}
- // iPhone/iPad: the calendar file opens the "add to calendar" screen (alarm on Sat 12:00 included)
- if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){location.href=new URL('wedding.ics',here).href;return}
- // Android and others: Google Calendar's add-event screen
- window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('한솔 ♥ 민경 결혼식')+'&dates=20270328T020000Z/20270328T040000Z&location='+encodeURIComponent('웨딩시티 신도림 8층 아모르홀 (서울 구로구 새말로 97)')+'&details='+encodeURIComponent('2027년 3월 28일(일) 오전 11시\n'+here),'_blank','noopener')};
 // gallery roll
 const roll=document.getElementById('roll'),lbr=document.getElementById('lbr'),lb=document.getElementById('lb');
 const slot=i=>`gallery-${pad(i+1)}.jpg`;
