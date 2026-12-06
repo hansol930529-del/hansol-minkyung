@@ -38,6 +38,12 @@ p{margin:0 0 14px}
 .ph:has(img)::after{display:none}
 /* cover */
 .cover{padding:0;border:0}
+.bgm{display:flex;justify-content:flex-end;padding:8px 12px}
+.bgmbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.bgmbtn svg{width:16px;height:16px}
+.bgmbtn .i-pause,.bgmbtn[aria-pressed=true] .i-play{display:none}
+.bgmbtn[aria-pressed=true] .i-pause{display:block}
+.bgmbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .cover .ph{aspect-ratio:3/4}
 .cv{padding:30px 28px 44px}
 .cv .big{font:400 44px/1.05 var(--en);margin:0 0 22px;text-wrap:balance}
@@ -70,7 +76,7 @@ p{margin:0 0 14px}
 .gnav{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
 .gnav .count{font:400 15px var(--en);color:var(--sub)}
 .arrows{display:flex;gap:8px}
-.ic{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+.ic{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;cursor:pointer;font-size:30px;line-height:1;padding:0 0 3px;display:flex;align-items:center;justify-content:center}
 .ic:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .hint{font-size:13px;color:var(--sub);margin-top:10px}
 /* lightbox */
@@ -82,7 +88,9 @@ p{margin:0 0 14px}
 .lbr::-webkit-scrollbar{display:none}
 .lbr .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:12px}
 .lbr .ph{width:min(100%,520px);aspect-ratio:3/4;max-height:100%}
-.lb .bot{display:flex;justify-content:center;gap:12px;padding:12px 12px 24px}
+.lb .bot{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;width:min(100% - 24px,520px);margin:0 auto;padding:4px 0 24px}
+.lbclose{position:absolute;right:0;top:4px;height:44px;padding:0 16px;font:500 14px Pretendard,sans-serif;color:#34312B;background:#F5EFE3;border:0;cursor:pointer}
+.lbclose:focus-visible{outline:2px solid #f5efe3;outline-offset:2px}
 /* location */
 .place{font-size:17px;font-weight:600;margin:0}
 .addr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 18px}
@@ -95,7 +103,7 @@ p{margin:0 0 14px}
 .btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .way{margin-top:26px}
 .way h3{font-size:15px;font-weight:600;margin:22px 0 6px;display:flex;align-items:center;gap:8px}
-.way h3 i{font-style:normal;font:500 12px Pretendard,sans-serif;color:var(--sub);border:1px solid var(--line);padding:1px 7px}
+.way h3 i{font-style:normal;font:500 12px Pretendard,sans-serif;color:#FBF7EE;background:#8F7D64;padding:2px 8px}
 .way ul{margin:0;padding:0 0 0 18px;font-size:15px}
 .way li{margin:3px 0}
 .chip{display:inline-block;font-size:12px;font-weight:600;color:#fff;border-radius:999px;padding:1px 8px;margin-right:4px;vertical-align:1px}
@@ -137,6 +145,7 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
 <main class="phone">
 
 <section class="cover">
+ <div class="bgm"><button class="bgmbtn" id="bgm" aria-label="배경음악 재생" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><audio id="bgma" src="bgm.mp3" loop preload="none"></audio></div>
  <div class="ph" data-l="메인 사진 · cover.jpg · 3:4"></div>
  <div class="cv">
   <p class="big">We are getting married</p>
@@ -277,9 +286,9 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
- <div class="top"><span id="lbc">01 / 10</span><button class="ic" id="lbx" aria-label="닫기">✕</button></div>
+ <div class="top"><span id="lbc">01 / 10</span></div>
  <div class="lbr" id="lbr"></div>
- <div class="bot"><button class="ic" id="lbp" aria-label="이전 사진">‹</button><button class="ic" id="lbn" aria-label="다음 사진">›</button></div>
+ <div class="bot"><button class="ic" id="lbp" aria-label="이전 사진">‹</button><button class="ic" id="lbn" aria-label="다음 사진">›</button><button class="lbclose" id="lbx">창닫기</button></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -296,6 +305,11 @@ cal.innerHTML=h;
 const now=new Date();now.setHours(0,0,0,0);const diff=Math.round((W-now)/864e5);
 document.getElementById('dd').textContent=diff>0?diff:diff===0?'DAY':'+'+(-diff);
 
+// bgm
+{const b=document.getElementById('bgm'),a=document.getElementById('bgma');
+const set=on=>{b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'배경음악 정지':'배경음악 재생')};
+b.onclick=()=>{if(a.paused){a.play().then(()=>set(true)).catch(()=>set(false))}else{a.pause();set(false)}};
+a.addEventListener('pause',()=>set(false));a.addEventListener('play',()=>set(true));}
 // gallery roll
 const roll=document.getElementById('roll'),lbr=document.getElementById('lbr'),lb=document.getElementById('lb');
 const slot=i=>`gallery-${pad(i+1)}.jpg`;
