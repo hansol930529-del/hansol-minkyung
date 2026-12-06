@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://hansol930529-del.github.io/hansol-minkyung/">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('introSeen'))document.documentElement.classList.add('intro')}catch(_){}</script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(_){}</script>
 <style>
 /*
 VOICE: quiet, warm, editorial; few hues and lots of air
@@ -422,7 +422,7 @@ document.getElementById('gbf').addEventListener('submit',async e=>{e.preventDefa
  sb.disabled=false});}
 // intro: play the short video once, start a slow fade near its end (~1.3s), then the cover fades in (tap to skip)
 {const ov=document.getElementById('iov'),v=document.getElementById('iovv'),root=document.documentElement;
-if(root.classList.contains('intro')){let done=false;const fin=()=>{if(done)return;done=true;try{sessionStorage.setItem('introSeen','1')}catch(_){}ov.classList.add('out');root.classList.add('revealed');setTimeout(()=>ov.remove(),1600)};
+if(root.classList.contains('intro')){let done=false;const fin=()=>{if(done)return;done=true;ov.classList.add('out');root.classList.add('revealed');setTimeout(()=>ov.remove(),1600)};
 ov.addEventListener('click',fin);v.addEventListener('timeupdate',()=>{if(v.currentTime>=1.3)fin()});v.addEventListener('ended',fin);v.addEventListener('error',fin,true);
 const p=v.play();if(p)p.catch(()=>setTimeout(fin,1200));setTimeout(fin,3500)}else{ov.remove()}}
 // gallery roll
