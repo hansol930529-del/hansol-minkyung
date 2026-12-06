@@ -334,7 +334,17 @@ document.querySelectorAll('.ph[data-l]').forEach(el=>{const m=el.dataset.l.match
 const url=location.href.split('#')[0];
 document.getElementById('copylink').onclick=async()=>{try{await navigator.clipboard.writeText(url);say('링크를 복사했어요')}catch(_){say(url)}};
 document.getElementById('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,url})}catch(_){}}else{try{await navigator.clipboard.writeText(url);say('링크를 복사했어요')}catch(_){say(url)}}};
-document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('rn').value.trim();document.getElementById('thx').textContent=(n?n+'님, ':'')+'감사합니다. (예시 화면이라 실제로 전송되지는 않아요)'});
+// RSVP -> Google Sheet (Apps Script web app)
+const RSVP='__RSVP_URL__';
+const rsvp=document.getElementById('rsvp'),thx=document.getElementById('thx');
+const val=g=>{const b=rsvp.querySelector('[data-g='+g+'][aria-pressed=true]');return b?b.textContent.trim():''};
+rsvp.addEventListener('submit',async e=>{e.preventDefault();
+ const name=document.getElementById('rn').value.trim();if(!name){say('성함을 입력해 주세요');document.getElementById('rn').focus();return}
+ const sb=rsvp.querySelector('[type=submit]');sb.disabled=true;
+ const body=new URLSearchParams({side:val('side'),name,attend:val('go'),meal:val('meal'),count:document.getElementById('rc').value||'1'});
+ try{if(RSVP.startsWith('https://'))await fetch(RSVP,{method:'POST',mode:'no-cors',body});thx.textContent='응답해주셔서 감사합니다.'}
+ catch(_){thx.textContent='전송에 실패했어요. 잠시 후 다시 눌러 주세요.';sb.disabled=false}
+});
 }
 </script>
 </body>
