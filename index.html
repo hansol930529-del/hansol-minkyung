@@ -335,7 +335,7 @@ const url=location.href.split('#')[0];
 document.getElementById('copylink').onclick=async()=>{try{await navigator.clipboard.writeText(url);say('링크를 복사했어요')}catch(_){say(url)}};
 document.getElementById('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,url})}catch(_){}}else{try{await navigator.clipboard.writeText(url);say('링크를 복사했어요')}catch(_){say(url)}}};
 // RSVP -> Google Sheet (Apps Script web app)
-const RSVP='__RSVP_URL__';
+const RSVP='https://script.google.com/macros/s/AKfycbwYBL9f0HPL6q9_VPEovD2lCgsgNlA9tWsZ48dhXyatVMEijFYXbgsCw05nwKF6Dng/exec';
 const rsvp=document.getElementById('rsvp'),thx=document.getElementById('thx');
 const val=g=>{const b=rsvp.querySelector('[data-g='+g+'][aria-pressed=true]');return b?b.textContent.trim():''};
 rsvp.addEventListener('submit',async e=>{e.preventDefault();
