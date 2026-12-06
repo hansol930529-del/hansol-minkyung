@@ -64,10 +64,10 @@ p{margin:0 0 14px}
 .cal span{height:38px;display:flex;align-items:center;justify-content:center}
 .cal .dw{font-size:12px;color:var(--sub)}
 .cal .sun{color:#b5634f}
-.cal .on{background:#f9d1d4;color:#34312B;border-radius:50%;width:38px;margin:0 auto;font-weight:700}
+.cal .on{background:#eb6685;color:#fff;border-radius:50%;width:38px;margin:0 auto;font-weight:700}
 .dday{margin-top:30px;padding:26px 0 4px;border-top:1px dashed var(--line);text-align:center}
 .dday .l{font:400 20px/1 var(--en);letter-spacing:.02em}
-.dday .n{font:500 clamp(64px,22vw,88px)/1 Pretendard,sans-serif;letter-spacing:-.02em;color:#f9d1d4;margin-top:10px}
+.dday .n{font:500 clamp(64px,22vw,88px)/1 Pretendard,sans-serif;letter-spacing:-.02em;color:#eb6685;margin-top:10px}
 .dday .s{font-size:14px;color:var(--sub);margin-top:10px}
 /* roll gallery */
 .roll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:0 28px 6px;scrollbar-width:none}
@@ -128,6 +128,13 @@ details[open] summary::after{content:'–'}
 .acc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px}
 .acc small{display:block;color:var(--sub);font-size:13px}
 .todo{color:var(--sub);font-size:13px}
+.ano{display:block;font-size:13px;color:var(--sub);margin-top:2px;letter-spacing:.01em}
+.cbtns{display:flex;gap:8px;justify-content:center}
+.contact .cbtns{margin-top:10px}
+.cb{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.cb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.cb:active{background:#E6D8C0}
+.cb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* intro video */
 .iov{display:none}
 .intro .iov{display:flex;position:fixed;inset:0;z-index:80;background:#e6dfd2;align-items:center;justify-content:center;transition:opacity 1s ease;cursor:pointer}
@@ -290,12 +297,12 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
 <section>
  <h2>Contact</h2>
  <p class="eyebrow">축하 연락하기</p>
- <div class="contact"><div><span class="sub">신랑</span><b>현한솔</b><span class="todo">전화번호 입력 예정</span></div><div><span class="sub">신부</span><b>신민경</b><span class="todo">전화번호 입력 예정</span></div></div>
+ <div class="contact"><div><span class="sub">신랑</span><b>현한솔</b><span class="cbtns"><a class="cb" href="tel:01091556831" aria-label="신랑 현한솔에게 전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a class="cb" href="sms:01091556831" aria-label="신랑 현한솔에게 문자"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></span></div><div><span class="sub">신부</span><b>신민경</b><span class="cbtns"><a class="cb" href="tel:01034461854" aria-label="신부 신민경에게 전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a class="cb" href="sms:01034461854" aria-label="신부 신민경에게 문자"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></span></div></div>
  <details><summary>혼주에게 연락하기</summary>
-  <div class="acc"><div><small>신랑 아버지</small>현승호</div><span class="todo">입력 예정</span></div>
-  <div class="acc"><div><small>신랑 어머니</small>전복희</div><span class="todo">입력 예정</span></div>
-  <div class="acc"><div><small>신부 아버지</small>신우철</div><span class="todo">입력 예정</span></div>
-  <div class="acc"><div><small>신부 어머니</small>이복순</div><span class="todo">입력 예정</span></div>
+  <div class="acc"><div><small>신랑 아버지</small>현승호</div><span class="cbtns"><a class="cb" href="tel:01063173203" aria-label="신랑 아버지 현승호에게 전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a class="cb" href="sms:01063173203" aria-label="신랑 아버지 현승호에게 문자"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></span></div>
+  <div class="acc"><div><small>신랑 어머니</small>전복희</div><span class="cbtns"><a class="cb" href="tel:01049496831" aria-label="신랑 어머니 전복희에게 전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a class="cb" href="sms:01049496831" aria-label="신랑 어머니 전복희에게 문자"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></span></div>
+  <div class="acc"><div><small>신부 아버지</small>신우철</div><span class="cbtns"><a class="cb" href="tel:01043009285" aria-label="신부 아버지 신우철에게 전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a class="cb" href="sms:01043009285" aria-label="신부 아버지 신우철에게 문자"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></span></div>
+  <div class="acc"><div><small>신부 어머니</small>이복순</div><span class="cbtns"><a class="cb" href="tel:01033399284" aria-label="신부 어머니 이복순에게 전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a><a class="cb" href="sms:01033399284" aria-label="신부 어머니 이복순에게 문자"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a></span></div>
  </details>
 </section>
 
@@ -304,14 +311,14 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
  <p class="eyebrow">마음 전하실 곳</p>
  <p class="sub" style="font-size:14px">참석이 어려우신 분들을 위해 계좌번호를 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
  <details><summary>신랑측 계좌번호</summary>
-  <div class="acc"><div><small>신랑</small>현한솔</div><span class="todo">계좌 입력 예정</span></div>
-  <div class="acc"><div><small>신랑 아버지</small>현승호</div><span class="todo">계좌 입력 예정</span></div>
-  <div class="acc"><div><small>신랑 어머니</small>전복희</div><span class="todo">계좌 입력 예정</span></div>
+  <div class="acc"><div><small>신랑</small>현한솔<span class="ano">농협은행 3021626719761</span></div><button class="btn sm" data-copy="농협은행 3021626719761">복사</button></div>
+  <!-- 신랑 아버지 현승호: 계좌 받으면 추가 -->
+  <div class="acc"><div><small>신랑 어머니</small>전복희<span class="ano">국민은행 44530104013165</span></div><button class="btn sm" data-copy="국민은행 44530104013165">복사</button></div>
  </details>
  <details><summary>신부측 계좌번호</summary>
-  <div class="acc"><div><small>신부</small>신민경</div><span class="todo">계좌 입력 예정</span></div>
-  <div class="acc"><div><small>신부 아버지</small>신우철</div><span class="todo">계좌 입력 예정</span></div>
-  <div class="acc"><div><small>신부 어머니</small>이복순</div><span class="todo">계좌 입력 예정</span></div>
+  <div class="acc"><div><small>신부</small>신민경<span class="ano">신한은행 110431307862</span></div><button class="btn sm" data-copy="신한은행 110431307862">복사</button></div>
+  <!-- 신부 아버지 신우철: 계좌 받으면 추가 -->
+  <div class="acc"><div><small>신부 어머니</small>이복순<span class="ano">국민은행 66000204004756</span></div><button class="btn sm" data-copy="국민은행 66000204004756">복사</button></div>
  </details>
 </section>
 
