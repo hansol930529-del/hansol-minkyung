@@ -64,10 +64,10 @@ p{margin:0 0 14px}
 .cal span{height:38px;display:flex;align-items:center;justify-content:center}
 .cal .dw{font-size:12px;color:var(--sub)}
 .cal .sun{color:#b5634f}
-.cal .on{background:var(--sky);color:#fff;border-radius:50%;width:38px;margin:0 auto;font-weight:700}
+.cal .on{background:#f9d1d4;color:#34312B;border-radius:50%;width:38px;margin:0 auto;font-weight:700}
 .dday{margin-top:30px;padding:26px 0 4px;border-top:1px dashed var(--line);text-align:center}
 .dday .l{font:400 20px/1 var(--en);letter-spacing:.02em}
-.dday .n{font:500 clamp(64px,22vw,88px)/1 Pretendard,sans-serif;letter-spacing:-.02em;color:var(--sky);margin-top:10px}
+.dday .n{font:500 clamp(64px,22vw,88px)/1 Pretendard,sans-serif;letter-spacing:-.02em;color:#f9d1d4;margin-top:10px}
 .dday .s{font-size:14px;color:var(--sub);margin-top:10px}
 /* roll gallery */
 .roll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:0 28px 6px;scrollbar-width:none}
@@ -130,7 +130,7 @@ details[open] summary::after{content:'–'}
 .todo{color:var(--sub);font-size:13px}
 /* intro video */
 .iov{display:none}
-.intro .iov{display:flex;position:fixed;inset:0;z-index:80;background:#e6dfd2;align-items:center;justify-content:center;transition:opacity 1.5s ease;cursor:pointer}
+.intro .iov{display:flex;position:fixed;inset:0;z-index:80;background:#e6dfd2;align-items:center;justify-content:center;transition:opacity 1s ease;cursor:pointer}
 .iov.out{opacity:0;pointer-events:none}
 .iov video{width:min(100vw,440px);height:100%;object-fit:cover;display:block;background:var(--bg)}
 .iov .skip{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45);letter-spacing:.04em;margin:0}
@@ -422,7 +422,7 @@ document.getElementById('gbf').addEventListener('submit',async e=>{e.preventDefa
  sb.disabled=false});}
 // intro: play the short video once, start a slow fade near its end (~1.3s), then the cover fades in (tap to skip)
 {const ov=document.getElementById('iov'),v=document.getElementById('iovv'),root=document.documentElement;
-if(root.classList.contains('intro')){let done=false;const fin=()=>{if(done)return;done=true;ov.classList.add('out');root.classList.add('revealed');setTimeout(()=>ov.remove(),1600)};
+if(root.classList.contains('intro')){let done=false;const fin=()=>{if(done)return;done=true;ov.classList.add('out');root.classList.add('revealed');setTimeout(()=>ov.remove(),1100)};
 ov.addEventListener('click',fin);v.addEventListener('timeupdate',()=>{if(v.currentTime>=1.3)fin()});v.addEventListener('ended',fin);v.addEventListener('error',fin,true);
 const p=v.play();if(p)p.catch(()=>setTimeout(fin,1200));setTimeout(fin,3500)}else{ov.remove()}}
 // gallery roll
