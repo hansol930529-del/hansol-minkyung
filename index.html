@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,9 +37,9 @@ p{margin:0 0 14px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph:has(img)::after{display:none}
 /* cover */
-.cover{padding:0;border:0}
-.bgm{display:flex;justify-content:flex-end;padding:8px 12px}
-.bgmbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.cover{padding:0;border:0;position:relative}
+.bgm{position:absolute;top:14px;right:14px;z-index:5}
+.bgmbtn{width:38px;height:38px;border-radius:50%;border:0;background:rgba(245,239,227,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 1px 6px rgba(52,49,43,.15);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .bgmbtn svg{width:16px;height:16px}
 .bgmbtn .i-pause,.bgmbtn[aria-pressed=true] .i-play{display:none}
 .bgmbtn[aria-pressed=true] .i-pause{display:block}
@@ -97,13 +97,17 @@ p{margin:0 0 14px}
 .addr span{font-size:14px;color:var(--sub)}
 .map{border:1px solid var(--line);background:#efe7d8}
 .map svg{display:block;width:100%;height:auto}
+.map.live{height:300px}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}
 .btn{font:500 14px/1.2 Pretendard,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);min-height:46px;padding:8px 12px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
 .btn.sm{min-height:36px;font-size:13px;padding:6px 12px;flex:none}
 .btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.way{margin-top:26px}
-.way h3{font-size:15px;font-weight:600;margin:22px 0 6px;display:flex;align-items:center;gap:8px}
-.way h3 i{font-style:normal;font:500 12px Pretendard,sans-serif;color:#FBF7EE;background:#8F7D64;padding:2px 8px}
+.way{margin-top:30px}
+.way h3{font-size:15px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.way h3 svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wg{padding:26px 0}
+.wg+.wg{border-top:1px solid var(--line)}
+.wg:first-child{padding-top:4px}
 .way ul{margin:0;padding:0 0 0 18px;font-size:15px}
 .way li{margin:3px 0}
 .chip{display:inline-block;font-size:12px;font-weight:600;color:#fff;border-radius:999px;padding:1px 8px;margin-right:4px;vertical-align:1px}
@@ -123,6 +127,34 @@ details[open] summary::after{content:'–'}
 .acc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px}
 .acc small{display:block;color:var(--sub);font-size:13px}
 .todo{color:var(--sub);font-size:13px}
+/* guestbook */
+.gb h2,.remind h2{margin-bottom:4px}
+.notes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:6px 28px 10px;scrollbar-width:none}
+.notes::-webkit-scrollbar{display:none}
+.note{flex:0 0 46%;aspect-ratio:1;scroll-snap-align:start;border:0;text-align:left;font:inherit;color:var(--ink);padding:14px 14px 12px;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 2px 6px rgba(52,49,43,.10)}
+.note:nth-child(3n+1){background:#FBF6EA}.note:nth-child(3n+2){background:#F0E6D3}.note:nth-child(3n){background:#E9DFCC}
+.note .txt{font-size:13.5px;line-height:1.6;margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;white-space:pre-line}
+.note .who{margin-top:auto;font-size:12px;color:var(--sub)}
+.note:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.notes .empty{font-size:14px;color:var(--sub);padding:20px 0}
+.md{position:fixed;inset:0;z-index:55;background:rgba(30,28,24,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.md.open{display:flex}
+.mdb{background:var(--bg);width:min(100%,380px);padding:24px 22px 20px;margin:0}
+.mdt{font-weight:600;font-size:17px;margin:0 0 4px}
+textarea{width:100%;font:15px/1.6 Pretendard,sans-serif;padding:11px 12px;border:1px solid var(--line);background:#fbf8f2;color:var(--ink);border-radius:0;resize:none}
+textarea:focus{outline:2px solid var(--ink);outline-offset:0}
+.cnt{font-size:12px;color:var(--sub);text-align:right;margin:4px 0 10px}
+.note-full{background:#FBF6EA}
+.note-full .txt{white-space:pre-line;word-break:break-all;font-size:15px;line-height:1.75;margin:0 0 16px;max-height:55vh;overflow:auto}
+.note-full .who{font-weight:600;margin:0 0 10px}
+.note-full .when{font-size:12px;color:var(--sub);margin:0 0 8px}
+/* reminder */
+.remind{text-align:center}
+.remind b{font-weight:600}
+/* fade-in */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 /* attend */
 .attend h2{font:600 24px/1.3 Pretendard,sans-serif;text-align:center;margin-bottom:6px}
 .attend .eyebrow{text-align:center}
@@ -145,7 +177,7 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
 <main class="phone">
 
 <section class="cover">
- <div class="bgm"><button class="bgmbtn" id="bgm" aria-label="배경음악 재생" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><audio id="bgma" src="bgm.mp3" loop preload="none"></audio></div>
+ <div class="bgm"><button class="bgmbtn" id="bgm" aria-label="배경음악 재생" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><audio id="bgma" src="bgm.mp3" loop preload="auto"></audio></div>
  <div class="ph" data-l="메인 사진 · cover.jpg · 3:4"></div>
  <div class="cv">
   <p class="big">We are getting married</p>
@@ -187,7 +219,7 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
  <p class="eyebrow">오시는 길</p>
  <p class="place">웨딩시티 신도림 8층 아모르홀</p>
  <div class="addr"><span>서울특별시 구로구 새말로 97 신도림테크노마트</span><button class="btn sm" data-copy="서울특별시 구로구 새말로 97 신도림테크노마트 8층 웨딩시티">복사</button></div>
- <div class="map">
+ <div class="map" id="map">
   <svg viewBox="0 0 400 300" role="img" aria-label="신도림역과 신도림테크노마트 위치 약도">
    <rect width="400" height="300" fill="#efe7d8"/>
    <path d="M0 196H400" stroke="#fbf8f2" stroke-width="18"/>
@@ -214,21 +246,27 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
   <a class="btn" href="https://map.kakao.com/?q=%EC%9B%A8%EB%94%A9%EC%8B%9C%ED%8B%B0%20%EC%8B%A0%EB%8F%84%EB%A6%BC">카카오맵</a>
  </div>
  <div class="way">
-  <h3><i>Subway</i>지하철</h3>
+  <div class="wg">
+  <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 13.5h.01M15 13.5h.01M8.5 17 6.5 21M15.5 17l2 4M7.5 20h9"/></svg>지하철</h3>
   <ul>
    <li><span class="chip l1">1</span><span class="chip l2">2</span>신도림역 3번 출구</li>
    <li>테크노마트 지하 1층과 바로 연결돼요. 밖으로 나오지 않고 엘리베이터로 8층까지 오시면 됩니다.</li>
   </ul>
-  <h3><i>Bus</i>버스</h3>
+  </div>
+  <div class="wg">
+  <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 11h16M4 7h16M8 14.5h.01M16 14.5h.01M7.5 18v2.5M16.5 18v2.5"/></svg>버스</h3>
   <ul>
    <li>신도림역 3번 출구 정류장<br><span class="chip bg">지선</span>5619, 6411, 6511, 6611 <span class="chip br">직행</span>5200</li>
    <li>신도림역 1번 출구 정류장<br><span class="chip bb">간선</span>160, 503, 600, 660, 662 <span class="chip bg">지선</span>5615, 5714, 6512, 6515, 6516, 6637, 6640A, 6713</li>
   </ul>
-  <h3><i>Parking</i>주차</h3>
+  </div>
+  <div class="wg">
+  <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M10 17V7h3.25a3 3 0 0 1 0 6H10"/></svg>주차</h3>
   <ul>
    <li>신도림테크노마트 지하 3층 ~ 지하 7층 주차장 (약 2,500대)</li>
    <li>하객 3시간 무료, 이후 30분당 1,000원</li>
   </ul>
+  </div>
   <p class="small">예식 당일 주말에는 주차장이 붐빌 수 있어 대중교통을 권해 드려요.</p>
  </div>
 </section>
@@ -277,11 +315,25 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
  </form>
 </section>
 
+<section class="gb">
+ <h2>Guestbook</h2>
+ <p class="eyebrow">방명록</p>
+ <div class="notes" id="notes" aria-label="방명록"></div>
+ <button class="btn solid" style="width:100%;margin-top:18px" id="gbopen">방명록 남기기</button>
+</section>
+
 <section class="end">
  <div class="ph" data-l="엔딩 사진 · ending.jpg · 3:4"></div>
  <p class="en">Thank you</p>
  <p class="sub">함께해 주셔서 감사합니다.<br>한솔 &amp; 민경</p>
  <div class="btns"><button class="btn solid" id="share">공유하기</button><button class="btn" id="copylink">링크 복사</button></div>
+</section>
+
+<section class="remind">
+ <h2>Reminder</h2>
+ <p class="eyebrow">예식 알림 받기</p>
+ <p>예식 3일 전, <b>3월 25일(목) 낮 12시</b>에<br>휴대폰 캘린더로 알림을 보내 드려요.</p>
+ <div class="btns"><button class="btn solid" id="ics">휴대폰 캘린더에 추가</button><a class="btn" id="gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%ED%95%9C%EC%86%94%20%E2%99%A5%20%EB%AF%BC%EA%B2%BD%20%EA%B2%B0%ED%98%BC%EC%8B%9D&amp;dates=20270328T020000Z/20270328T040000Z&amp;location=%EC%9B%A8%EB%94%A9%EC%8B%9C%ED%8B%B0%20%EC%8B%A0%EB%8F%84%EB%A6%BC%208%EC%B8%B5%20%EC%95%84%EB%AA%A8%EB%A5%B4%ED%99%80&amp;details=2027%EB%85%84%203%EC%9B%94%2028%EC%9D%BC(%EC%9D%BC)%20%EC%98%A4%EC%A0%84%2011%EC%8B%9C">구글 캘린더</a></div>
 </section>
 </main>
 
@@ -289,6 +341,18 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
  <div class="top"><span id="lbc">01 / 10</span></div>
  <div class="lbr" id="lbr"></div>
  <div class="bot"><button class="ic" id="lbp" aria-label="이전 사진">‹</button><button class="ic" id="lbn" aria-label="다음 사진">›</button><button class="lbclose" id="lbx">창닫기</button></div>
+</div>
+<div class="md" id="gbw" role="dialog" aria-modal="true" aria-labelledby="gbwt">
+ <form class="mdb" id="gbf">
+  <p class="mdt" id="gbwt">방명록 남기기</p>
+  <label for="gbn">성함</label><input id="gbn" maxlength="20" autocomplete="name" placeholder="성함을 입력해 주세요">
+  <label for="gbm">내용</label><textarea id="gbm" maxlength="200" rows="5" placeholder="축하의 말을 남겨 주세요"></textarea>
+  <p class="cnt"><span id="gbc">0</span> / 200</p>
+  <div class="btns"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn solid">남기기</button></div>
+ </form>
+</div>
+<div class="md" id="gbv" role="dialog" aria-modal="true" aria-label="방명록 전체 보기">
+ <div class="mdb note-full"><p class="who" id="gbvn"></p><p class="txt" id="gbvt"></p><p class="when" id="gbvd"></p><div class="btns" style="grid-template-columns:1fr"><button type="button" class="btn" data-close>창닫기</button></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -308,8 +372,48 @@ document.getElementById('dd').textContent=diff>0?diff:diff===0?'DAY':'+'+(-diff)
 // bgm
 {const b=document.getElementById('bgm'),a=document.getElementById('bgma');
 const set=on=>{b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'배경음악 정지':'배경음악 재생')};
-b.onclick=()=>{if(a.paused){a.play().then(()=>set(true)).catch(()=>set(false))}else{a.pause();set(false)}};
-a.addEventListener('pause',()=>set(false));a.addEventListener('play',()=>set(true));}
+let userOff=false;
+b.onclick=()=>{if(a.paused){userOff=false;a.play().catch(()=>set(false))}else{userOff=true;a.pause()}};
+a.addEventListener('pause',()=>set(false));a.addEventListener('play',()=>set(true));
+// autoplay: try on load; if the browser blocks it, start on the first tap anywhere
+const evs=['pointerup','touchend','click','keydown'];
+const first=e=>{if(e.target.closest&&e.target.closest('#bgm'))return off();if(!userOff&&a.paused)a.play().catch(()=>{});off()};
+const off=()=>evs.forEach(t=>document.removeEventListener(t,first,true));
+a.play().then(off).catch(()=>evs.forEach(t=>document.addEventListener(t,first,{capture:true,passive:true})));}
+// fade-in on scroll
+{const els=[...document.querySelectorAll('main>section:not(.cover)')];els.forEach(e=>e.classList.add('rv'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));}
+// naver map (needs a client key; otherwise the drawn sketch stays)
+{const KEY='__NAVER_MAP_KEY__';if(!KEY.startsWith('__')){const el=document.getElementById('map');const sc=document.createElement('script');
+sc.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(KEY);
+sc.onload=()=>{try{const pos=new naver.maps.LatLng(37.5071,126.8902);el.innerHTML='';el.classList.add('live');const m=new naver.maps.Map(el,{center:pos,zoom:16,scrollWheel:false});new naver.maps.Marker({position:pos,map:m})}catch(_){}};document.head.appendChild(sc)}}
+// modals
+const openMd=id=>{const m=document.getElementById(id);m.classList.add('open');document.body.style.overflow='hidden';const f=m.querySelector('input,textarea,button');f&&f.focus()};
+const closeMd=m=>{m.classList.remove('open');document.body.style.overflow=''};
+document.querySelectorAll('.md').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeMd(m)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.md.open').forEach(closeMd)});
+// guestbook (stored in the same Google Sheet as RSVP)
+{const API='https://script.google.com/macros/s/AKfycbwYBL9f0HPL6q9_VPEovD2lCgsgNlA9tWsZ48dhXyatVMEijFYXbgsCw05nwKF6Dng/exec',live=API.startsWith('https://');const notes=document.getElementById('notes');let list=[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const draw=()=>{notes.innerHTML=list.length?list.map((n,i)=>`<button class="note" data-n="${i}"><p class="txt">${esc(n.msg)}</p><span class="who">${esc(n.name)}</span></button>`).join(''):'<p class="empty">첫 번째 방명록을 남겨 주세요.</p>'};
+const load=()=>{if(!live){draw();return}fetch(API+'?type=guestbook').then(r=>r.json()).then(d=>{list=Array.isArray(d)?d:[];draw()}).catch(()=>draw())};
+load();
+notes.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=list[+b.dataset.n];document.getElementById('gbvn').textContent=n.name;document.getElementById('gbvt').textContent=n.msg;document.getElementById('gbvd').textContent=n.date||'';openMd('gbv')});
+document.getElementById('gbopen').onclick=()=>openMd('gbw');
+const gm=document.getElementById('gbm'),gc=document.getElementById('gbc');gm.addEventListener('input',()=>{gc.textContent=gm.value.length});
+document.getElementById('gbf').addEventListener('submit',async e=>{e.preventDefault();
+ const name=document.getElementById('gbn').value.trim(),msg=gm.value.trim();
+ if(!name){say('성함을 입력해 주세요');return}if(!msg){say('내용을 입력해 주세요');return}
+ const sb=e.target.querySelector('[type=submit]');sb.disabled=true;
+ try{if(live)await fetch(API,{method:'POST',mode:'no-cors',body:new URLSearchParams({type:'guestbook',name,msg:msg.slice(0,200)})});
+  const d=new Date();list.unshift({name,msg:msg.slice(0,200),date:`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`});draw();notes.scrollTo({left:0});
+  e.target.reset();gc.textContent='0';closeMd(document.getElementById('gbw'));say('방명록을 남겼어요. 감사합니다.')}
+ catch(_){say('전송에 실패했어요. 잠시 후 다시 시도해 주세요.')}
+ sb.disabled=false});}
+// calendar reminder (alarm at 2027-03-25 12:00 KST)
+document.getElementById('ics').onclick=()=>{
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//wedding//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:hansol-minkyung-20270328@wedding','DTSTAMP:20261206T000000Z','DTSTART:20270328T020000Z','DTEND:20270328T040000Z','SUMMARY:한솔 ♥ 민경 결혼식','LOCATION:웨딩시티 신도림 8층 아모르홀 (서울 구로구 새말로 97)','DESCRIPTION:2027년 3월 28일(일) 오전 11시','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:한솔 ♥ 민경 결혼식이 3일 남았어요','TRIGGER;VALUE=DATE-TIME:20270325T030000Z','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='hansol-minkyung-wedding.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 // gallery roll
 const roll=document.getElementById('roll'),lbr=document.getElementById('lbr'),lb=document.getElementById('lb');
 const slot=i=>`gallery-${pad(i+1)}.jpg`;
