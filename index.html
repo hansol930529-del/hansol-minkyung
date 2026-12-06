@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://hansol930529-del.github.io/hansol-minkyung/">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('introSeen'))document.documentElement.classList.add('intro')}catch(_){}</script>
 <style>
 /*
 VOICE: quiet, warm, editorial; few hues and lots of air
@@ -127,6 +128,23 @@ details[open] summary::after{content:'–'}
 .acc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px}
 .acc small{display:block;color:var(--sub);font-size:13px}
 .todo{color:var(--sub);font-size:13px}
+/* intro animation */
+.iov{display:none}
+.intro .iov{display:flex;position:fixed;inset:0;z-index:80;background:var(--bg);align-items:center;justify-content:center;transition:opacity .7s ease;cursor:pointer}
+.iov.out{opacity:0;pointer-events:none}
+.iov svg{width:min(78vw,340px);height:auto;overflow:visible}
+.iov .skip{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:12px;color:var(--sub);letter-spacing:.04em}
+.intro .cover{opacity:0;transition:opacity 1.4s ease .15s}
+.intro.revealed .cover{opacity:1}
+.kids{transform-box:fill-box;transform-origin:50% 100%;animation:spin 1.15s ease-in-out 2 both}
+@keyframes spin{0%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+.bob{animation:bob .575s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2.5px)}}
+.petal{animation:fall 2.6s linear both}
+.petal.b{animation-delay:.5s}.petal.c{animation-delay:1s}
+@keyframes fall{from{transform:translate(0,-20px) rotate(0);opacity:0}15%{opacity:1}to{transform:translate(-18px,70px) rotate(160deg);opacity:0}}
+.hillin{animation:rise .8s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* guestbook */
 .gb h2{font:600 24px/1.3 Pretendard,sans-serif;text-align:center;margin-bottom:6px}
 .gb .eyebrow{text-align:center}
@@ -177,6 +195,38 @@ input:focus{outline:2px solid var(--ink);outline-offset:0}
 </style>
 </head>
 <body>
+<div class="iov" id="iov" aria-hidden="true">
+ <svg viewBox="0 0 200 170">
+  <g class="hillin">
+   <path d="M-30 170C10 128 60 124 100 124s92 6 130 46z" fill="#E3D6BE"/>
+   <path d="M-30 170C30 146 70 142 112 144s80 10 118 26z" fill="#D8C9AD"/>
+   <g stroke="#B9A98C" stroke-width="1.2" stroke-linecap="round" fill="none"><path d="M44 140v-5M47 139v-4M150 138v-5M153 139v-3"/></g>
+  </g>
+  <g transform="translate(0 0)"><g class="bob"><g class="kids">
+   <!-- boy -->
+   <path d="M111 125v10M116 125v10" stroke="#5E5245" stroke-width="2.2" stroke-linecap="round"/>
+   <rect x="107.5" y="118" width="12" height="8" rx="2" fill="#6B5F52"/>
+   <path d="M107 108h13l1 11h-15z" fill="#8FB0C9"/>
+   <circle cx="113.5" cy="101" r="6" fill="#F1DCC5"/>
+   <path d="M107.4 100.4a6.1 6.1 0 0 1 12.2 0c-2-2.2-4-2.9-6.1-2.9s-4.1.7-6.1 2.9z" fill="#5A4636"/>
+   <path d="M120 110l6 6" stroke="#F1DCC5" stroke-width="2.2" stroke-linecap="round"/>
+   <!-- girl -->
+   <path d="M85 125v10M90 125v10" stroke="#5E5245" stroke-width="2.2" stroke-linecap="round"/>
+   <path d="M87.5 108l9 18h-18z" fill="#E7B9B1"/>
+   <circle cx="87.5" cy="101" r="6" fill="#F1DCC5"/>
+   <path d="M81.3 101.2a6.2 6.2 0 0 1 12.4 0c-1.8-1.6-4-2.6-6.2-2.6s-4.4 1-6.2 2.6z" fill="#6B5644"/>
+   <circle cx="80.6" cy="103" r="2.2" fill="#6B5644"/><circle cx="94.4" cy="103" r="2.2" fill="#6B5644"/>
+   <!-- joined hands -->
+   <path d="M92 112l8.5 5 6.5-5" stroke="#F1DCC5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   <!-- bouquet arm -->
+   <path d="M83 112l-8-5" stroke="#F1DCC5" stroke-width="2.2" stroke-linecap="round"/>
+   <path d="M74.5 107l-2-6" stroke="#7E9A6E" stroke-width="1.4" stroke-linecap="round"/>
+   <g><circle cx="70" cy="98" r="3.2" fill="#9BB7E0"/><circle cx="74.5" cy="97" r="3" fill="#B7A6DA"/><circle cx="72" cy="94.2" r="3" fill="#82B9DF"/><circle cx="68" cy="94.8" r="2.6" fill="#C4B4E2"/><circle cx="75.6" cy="93.4" r="2.4" fill="#A9C3E8"/></g>
+  </g></g></g>
+  <g fill="#C4B4E2"><circle class="petal" cx="130" cy="60" r="1.6"/><circle class="petal b" cx="62" cy="52" r="1.4" fill="#9BB7E0"/><circle class="petal c" cx="150" cy="40" r="1.3" fill="#82B9DF"/></g>
+ </svg>
+ <p class="skip">화면을 누르면 건너뛸 수 있어요</p>
+</div>
 <main class="phone">
 
 <section class="cover">
@@ -407,6 +457,10 @@ document.getElementById('gbf').addEventListener('submit',async e=>{e.preventDefa
   e.target.reset();gc.textContent='0';closeMd(document.getElementById('gbw'));say('방명록을 남겼어요. 감사합니다.')}
  catch(_){say('전송에 실패했어요. 잠시 후 다시 시도해 주세요.')}
  sb.disabled=false});}
+// intro: ~3s animation, then the cover fades in (tap to skip)
+{const ov=document.getElementById('iov'),root=document.documentElement;
+if(root.classList.contains('intro')){let done=false;const fin=()=>{if(done)return;done=true;try{sessionStorage.setItem('introSeen','1')}catch(_){}ov.classList.add('out');root.classList.add('revealed');setTimeout(()=>ov.remove(),800)};
+ov.addEventListener('click',fin);setTimeout(fin,2400)}else ov.remove();}
 // gallery roll
 const roll=document.getElementById('roll'),lbr=document.getElementById('lbr'),lb=document.getElementById('lb');
 const slot=i=>`gallery-${pad(i+1)}.jpg`;
