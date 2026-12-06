@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="한솔 ♥ 민경 결혼합니다">
 <meta property="og:description" content="2027년 3월 28일 일요일 오전 11시 · 웨딩시티 신도림 8층 아모르홀">
-<meta property="og:image" content="https://hansol930529-del.github.io/hansol-minkyung/images/og.jpg">
+<meta property="og:image" content="https://hansol930529-del.github.io/hansol-minkyung/images/og.jpg?v=202612061400">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://hansol930529-del.github.io/hansol-minkyung/">
@@ -67,7 +67,7 @@ p{margin:0 0 14px}
 .cal .on{background:#eb6685;color:#fff;border-radius:50%;width:38px;margin:0 auto;font-weight:700}
 .dday{margin-top:30px;padding:26px 0 4px;border-top:1px dashed var(--line);text-align:center}
 .dday .l{font:400 20px/1 var(--en);letter-spacing:.02em}
-.dday .n{font:500 clamp(64px,22vw,88px)/1 Pretendard,sans-serif;letter-spacing:-.02em;color:#eb6685;margin-top:10px}
+.dday .n{font:500 clamp(64px,22vw,88px)/1 Pretendard,sans-serif;letter-spacing:-.02em;color:#f898ac;margin-top:10px}
 .dday .s{font-size:14px;color:var(--sub);margin-top:10px}
 /* roll gallery */
 .roll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:0 28px 6px;scrollbar-width:none}
@@ -465,7 +465,7 @@ document.addEventListener('click',async e=>{
  const s=e.target.closest('.seg [data-g]');if(s){s.parentElement.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===s))}
 });
 // photos: any slot whose file exists in images/ is shown automatically
-document.querySelectorAll('.ph[data-l]').forEach(el=>{const m=el.dataset.l.match(/[\w-]+\.jpg/);if(!m)return;const img=new Image();img.alt='';img.decoding='async';if(!el.closest('.cover'))img.loading='lazy';img.onerror=()=>img.remove();img.src='images/'+m[0];el.appendChild(img)});
+document.querySelectorAll('.ph[data-l]').forEach(el=>{const m=el.dataset.l.match(/[\w-]+\.jpg/);if(!m)return;const img=new Image();img.alt='';img.decoding='async';if(!el.closest('.cover'))img.loading='lazy';img.onerror=()=>img.remove();img.src='images/'+m[0]+'?v=202612061400';el.appendChild(img)});
 // share & link
 const url=location.href.split('#')[0];
 document.getElementById('copylink').onclick=async()=>{try{await navigator.clipboard.writeText(url);say('링크를 복사했어요')}catch(_){say(url)}};
