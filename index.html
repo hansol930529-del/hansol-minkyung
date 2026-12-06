@@ -465,7 +465,7 @@ document.addEventListener('click',async e=>{
  const s=e.target.closest('.seg [data-g]');if(s){s.parentElement.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===s))}
 });
 // photos: any slot whose file exists in images/ is shown automatically
-document.querySelectorAll('.ph[data-l]').forEach(el=>{const m=el.dataset.l.match(/[\w-]+\.jpg/);if(!m)return;const img=new Image();img.alt='';img.decoding='async';if(!el.closest('.cover'))img.loading='lazy';img.onload=()=>el.appendChild(img);img.src='images/'+m[0]});
+document.querySelectorAll('.ph[data-l]').forEach(el=>{const m=el.dataset.l.match(/[\w-]+\.jpg/);if(!m)return;const img=new Image();img.alt='';img.decoding='async';if(!el.closest('.cover'))img.loading='lazy';img.onerror=()=>img.remove();img.src='images/'+m[0];el.appendChild(img)});
 // share & link
 const url=location.href.split('#')[0];
 document.getElementById('copylink').onclick=async()=>{try{await navigator.clipboard.writeText(url);say('링크를 복사했어요')}catch(_){say(url)}};
